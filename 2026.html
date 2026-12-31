@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="et">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="robots" content="noindex">
+<title>Aasta 2026</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23ff4f7b'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%23ffe14d'/%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;700;900&family=Unbounded:wght@700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b2a3c;--bg2:#17465e;--ink:#fff6ee;--pink:#ff4f7b;--lemon:#ffe14d;--a0:#ff7d9c;--a1:#5ccdf5;--a2:#ffd23f;--a3:#6be8ac;--dark:#07202e}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 18px/1.4 Figtree,system-ui,sans-serif;overflow-x:hidden}
+h1,h2,.pin,.big{font-family:Unbounded,Figtree,sans-serif;font-weight:900;line-height:1.1;margin:0;text-wrap:balance}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;touch-action:manipulation}
+button:focus-visible,input:focus-visible{outline:4px solid var(--ink);outline-offset:3px}
+[hidden]{display:none!important}
+#waves{position:fixed;inset:0;width:100%;height:100%;z-index:-1}
+#app{min-height:100dvh;display:flex;flex-direction:column}
+.btn{background:var(--lemon);color:var(--dark);font-weight:900;border-radius:14px;padding:14px 26px;min-height:52px}
+.btn.alt{background:var(--bg2);color:var(--ink)}
+.btn:disabled{opacity:.45;cursor:default}
+#net{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);background:var(--pink);color:var(--dark);font-weight:700;padding:8px 16px;border-radius:99px;z-index:9}
+/* landing and phone */
+.card{width:min(440px,100%);margin:auto;padding:24px 20px;display:grid;gap:16px;text-align:center}
+.card h1{font-size:clamp(30px,9vw,44px)}
+.card input{width:100%;height:60px;border-radius:14px;border:3px solid var(--bg2);background:var(--ink);color:var(--dark);text-align:center;font-weight:700;font-size:22px}
+.err{color:var(--lemon);font-weight:700;min-height:1.4em;margin:0}
+.phone{flex:1;display:flex;flex-direction:column;padding:14px;gap:12px;width:min(640px,100%);margin:auto}
+.link{background:none;text-decoration:underline;min-height:44px;padding:0 12px}
+.phone header{display:flex;justify-content:space-between;gap:12px;font-weight:700}
+.phone h2{font:700 21px/1.3 Figtree,sans-serif;text-align:center}
+.mid{flex:1;display:grid;place-content:center;justify-items:center;text-align:center;gap:14px}
+.mid .big{font-size:clamp(32px,10vw,52px)}
+.good{background:var(--a3);color:var(--dark)}.bad{background:var(--pink);color:var(--dark)}
+.ans{display:grid;gap:10px}
+.phone .ans{flex:1;grid-auto-rows:1fr}
+.opt{display:flex;align-items:center;gap:14px;padding:12px 16px;border-radius:16px;color:var(--dark);font-weight:700;text-align:left;width:100%;min-height:64px}
+.opt b{flex:none;width:1.9em;height:1.9em;border-radius:50%;background:var(--dark);color:var(--ink);display:grid;place-items:center;font-weight:900}
+.opt span{overflow-wrap:break-word}
+.o0{background:var(--a0)}.o1{background:var(--a1)}.o2{background:var(--a2)}.o3{background:var(--a3)}
+.dim{opacity:.5}
+.bar{height:12px;border-radius:9px;background:var(--bg2);overflow:hidden}
+.bar i{display:block;height:100%;width:100%;background:var(--lemon);transform-origin:left}
+/* host */
+.host .btn.alt{min-height:44px;padding:8px 18px}
+.tools{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.host{flex:1;display:flex;flex-direction:column;gap:2.2vh;padding:2.6vh 3vw}
+.host>header{display:flex;justify-content:space-between;align-items:center;gap:20px;font-weight:700;font-size:clamp(16px,1.5vw,26px)}
+.host .q{font-size:clamp(24px,3.3vw,60px);text-align:center;margin:auto 0}
+.host .ans{grid-template-columns:1fr 1fr;gap:1.6vh 1.4vw}
+.host .opt{font-size:clamp(17px,1.9vw,36px);padding:1.8vh 1.6vw;min-height:11vh}
+.opt em{margin-left:auto;font-style:normal;font-weight:900}
+.host footer{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.host footer label{display:flex;gap:10px;align-items:center;min-height:44px}
+.host footer input{width:22px;height:22px;accent-color:var(--lemon)}
+.clock{font:900 clamp(40px,5vw,90px)/1 Unbounded,sans-serif;color:var(--lemon);font-variant-numeric:tabular-nums}
+.lobby{flex:1;display:grid;grid-template-columns:auto 1fr;gap:4vw;align-items:center}
+.lobby h1{font-size:clamp(32px,5vw,92px)}
+.pin{font-size:clamp(60px,9vw,170px);color:var(--lemon);letter-spacing:.04em}
+#qr{background:#fff;border-radius:20px;padding:16px;width:min(40vh,34vw);aspect-ratio:1}
+#qr svg{display:block;width:100%;height:100%}
+.url{font-weight:700;overflow-wrap:anywhere;font-size:clamp(16px,1.5vw,28px)}
+.names{display:flex;flex-wrap:wrap;gap:10px;align-content:flex-start}
+.names button{background:var(--bg2);border-radius:99px;padding:8px 18px;font-weight:700;font-size:clamp(17px,1.6vw,30px)}
+.names button:hover{background:var(--pink);color:var(--dark);text-decoration:line-through}
+.show{flex:1;display:grid;grid-template-columns:1.5fr 1fr;gap:2vw;align-items:center}
+.vid{position:relative;aspect-ratio:16/9;max-height:62vh;width:100%;background:#000;border-radius:18px;overflow:hidden}
+.fact{font-weight:700;margin:0;font-size:clamp(17px,1.6vw,32px);line-height:1.35}.vid.txt{background:var(--bg2);display:grid;place-items:center;padding:3vw;aspect-ratio:auto;min-height:36vh}.vid.txt .fact{font-size:clamp(22px,2.6vw,50px);text-align:center;text-wrap:balance}
+.vid p:not(.fact){position:absolute;inset:0;z-index:2;background:#000;display:grid;place-content:center;margin:0;padding:20px;text-align:center}
+.vid iframe,.vid>div{position:absolute;inset:0;width:100%;height:100%;border:0}
+.show .ans{grid-template-columns:1fr}
+.show .opt{font-size:clamp(15px,1.35vw,26px);min-height:0;padding:1.4vh 1vw}
+.rows{list-style:none;margin:auto;padding:0;width:min(1000px,100%);display:grid;gap:1.2vh}
+.rows li{display:grid;grid-template-columns:2.4em 1fr auto auto;gap:18px;align-items:center;background:var(--bg2);border-radius:14px;padding:1.4vh 24px;font-weight:700;font-size:clamp(19px,2.2vw,42px)}
+.rows li:first-child{background:var(--lemon);color:var(--dark)}
+.rows small{font-size:.65em;opacity:.85}
+.pod{flex:1;display:flex;align-items:flex-end;justify-content:center;gap:1.5vw}
+.pod div{width:min(26vw,360px);text-align:center;font-weight:700;font-size:clamp(17px,2vw,38px);overflow-wrap:anywhere}
+.pod p{margin:0 0 10px}
+.pod i{display:grid;place-items:center;border-radius:18px 18px 0 0;color:var(--dark);font:900 clamp(40px,6vw,110px)/1 Unbounded,sans-serif;animation:up .9s cubic-bezier(.2,1.3,.4,1) backwards;transform-origin:bottom}
+@keyframes up{from{transform:scaleY(0)}}
+@media(max-width:760px){.lobby,.show{grid-template-columns:1fr;justify-items:center;text-align:center}#qr{width:220px}.host .ans{grid-template-columns:1fr}.host .opt{min-height:0}}
+@media(max-height:620px) and (max-width:480px){.phone{padding:10px;gap:8px}.phone h2{font-size:17px}.phone .opt{font-size:15px;line-height:1.25;padding:6px 10px;gap:10px;min-height:48px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg id="waves" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="none" stroke="#ffe14d" stroke-width="26" opacity=".13"><circle cx="1420" cy="820" r="130"/><circle cx="1420" cy="820" r="250"/><circle cx="1420" cy="820" r="370"/><circle cx="1420" cy="820" r="490"/><circle cx="1420" cy="820" r="610"/></g></svg>
+<main id="app"></main>
+<div id="net" hidden role="status">Ühendan…</div>
+<script>
+// Questions: q = question, a = answers, c = index of the correct one, d = seconds, y = YouTube ids (first that plays wins), s = start second
+const QS=[
+{"q":"Soojenduseks: mis riik võitis Eurovisiooni lauluga, mille nimi kõlab, nagu oleks pidu käest ära läinud: „Bangaranga“?","a":["Rootsi","Soome","Bulgaaria","Itaalia"],"c":2,"d":15,"s":40,"y":["J3oGYo_mekw","EltgrumKJfk","_pkC9J6BPFY"],"f":"Bulgaaria sai samal aastal ka euro. Hea aasta neile!"},
+{"q":"Vanilla Ninja käis tänavu taas Eurovisioonil. Mis riiki nad 2005. aastal esindasid?","a":["Saksamaad","Šveitsi","Lätit","San Marinot"],"c":1,"d":20,"s":45,"y":["lOiWuol3t3o","Nd8iB7acrZ4","tpxEjJ2ixj0"],"f":"Šveitsi eest 8. koht, Eesti eest poolfinaalis 11. koht. Võib-olla peaks jälle Šveitsi proovima."},
+{"q":"Mille saatis NASA 2026. aastal esimest korda ajaloos ümber Kuu?","a":["Karaokemasina","Kohvimasina","Jõulukuuse","Tualeti"],"c":3,"d":20,"s":10,"y":["_eeZQw9PBc0","aqfNDZlGrpc","B_7EUmCxcvE"],"f":"Apollo astronaudid said hakkama kottidega. Artemis II sai päris WC."},
+{"q":"Muidugi läks see tualett kohe pärast starti rikki. Kes selle korda tegi?","a":["Christina Koch","Reid Wiseman","Victor Glover","Kohalik torumees"],"c":0,"d":20,"s":0,"y":[],"f":"Christina Koch on ka esimene naine, kes Kuu juurde lendas. Ja esimene torumees seal kandis."},
+{"q":"Jalgpalli MMi pronksimängus jäi kaitsemäng koju. Mis oli Inglismaa ja Prantsusmaa mängu skoor?","a":["1:0","2:1","6:4","0:0"],"c":2,"d":20,"s":40,"y":["fcnDmrtj6Sk","5SWLi_8yoQs"],"f":"Inglismaa võitis 6:4. Finaalis lõi Hispaania ainult ühe värava ja sai selle eest karika."},
+{"q":"Mis alal tõi Henry Sildaru Eesti ainsa olümpiamedali Milano Cortina mängudelt?","a":["Laskesuusatamine","Freestyle-suusatamise rennisõit","Curling","Kelgutamine"],"c":1,"d":20,"s":0,"y":[],"f":"Hõbe 19-aastaselt. Detsembris valiti ta ka aasta meessportlaseks."},
+{"q":"Mis ametist sai 2026. aastal otsetee Eesti presidendiks?","a":["Õiguskantsler","Riigikontrolör","Ilmateadustaja","Rektor"],"c":0,"d":20,"s":0,"y":[],"f":"Ülle Madise sai riigikogus 71 häält. Vaja oli 68."},
+{"q":"Kui pikk oli veebruaris avatud ametlik jäätee Hiiumaa ja Saaremaa vahel?","a":["7 km","17 km","37 km","Nii pikk, kui julgust jätkus"],"c":1,"d":15,"s":0,"y":[],"f":"17 kilomeetrit. Järjekord oli mõlemal saarel."},
+{"q":"Kes mängib sämi „esmaspäeva“ muusikavideos kontoribossi?","a":["Tanel Padar","Jan Uuspõld","Koit Toome","Mart Sander"],"c":2,"d":20,"s":60,"y":["5M8h30N68QI"],"f":"Koit Toome. Ja laul ise sai Raadio 2 aastahitiks 6133 häälega."},
+{"q":"Kelle kuulutas Kroonika 2026. aastal Eesti seksikaimaks meheks?","a":["Tõnis Niinemets","NOËP","Jüri Pootsmann","Karl-Erik Taukar"],"c":1,"d":15,"s":40,"y":["Ki5lmZDtzgs","ku6-g04VV4Y","lFl8zhGpnKg"],"f":"Seksikaim naine oli An-Marlen. Tõnis Niinemets pidi leppima aasta meelelahutaja tiitliga."},
+{"q":"Kes hüppas Super Bowli vaheajal Bad Bunny peole külla?","a":["Madonna","Taylor Swift","Shakira","Lady Gaga"],"c":3,"d":20,"s":0,"y":["Xm3UySDh4Po","Z1gecZz-56I","kPa7bsKwL-c"],"f":"Lady Gaga laulis „Die With a Smile“. Bad Bunny oli Spotifys juba viiendat korda maailma kuulatuim artist."},
+{"q":"Spotify 2026. aasta kuulatuima loo „End of Beginning“ autor Djo on tegelikult näitleja. Mis sarjast?","a":["Bridgerton","Squid Game","Stranger Things","Õnne 13"],"c":2,"d":20,"s":40,"y":["xy3AcmW0lrQ","B3Z4XGAxJB0"],"f":"Joe Keery ehk Steve. Õnne 13 mees jääb veel avastamist ootama."},
+{"q":"Kus pidasid Taylor Swift ja Travis Kelce juulis pulmad?","a":["Madison Square Gardenis","Las Vegase kabelis","Kadrioru lossis","Buckinghami palees"],"c":0,"d":20,"s":50,"y":["ko70cExuzZM","lZEf_izPCfY"],"f":"Madison Square Garden, New York. Kadriorg oli ilmselt broneeritud."},
+{"q":"Mis film teenis 2026. aastal maailma kinodes kõige rohkem raha?","a":["Odüsseia","Avengers: Doomsday","Toy Story 5","Spider-Man: Brand New Day"],"c":3,"d":20,"s":10,"y":["8TZMtslA3UY","62bIsvRcPv0","1eONa8Nx_jQ"],"f":"Üle 2,5 miljardi dollari. Selle eest saaks päris mitu ämblikukostüümi."},
+{"q":"Mis film võitis parima animafilmi Oscari ja jättis miljonitele lapsevanematele laulu pähe?","a":["Zootropolis 2","KPop Demon Hunters","Elio","Lotte ja karaokelohe"],"c":1,"d":20,"s":40,"y":["yebNIHKAC4A","htk6MRjmcnQ"],"f":"„Golden“ võitis ka parima laulu Oscari."},
+{"q":"„Musta pori näkku“ täitis sügisel Eesti kinod. Kelle raamatul see põhineb?","a":["Mihkel Raua","Tanel Padari","Peeter Volkonski","Ivo Linna"],"c":0,"d":20,"s":10,"y":["3vZ95ju8wV8","-U9fNJ0USg8","bEZfKIjyOjo"],"f":"Film viib 1987. aasta suvesse ja 17-aastase Mihkli hevibändi juurde."},
+{"q":"Oxfordi aasta sõna on „slopaganda“. Mida see tähendab?","a":["Suusanõlva reklaami","Koristamisest keeldumist","Tehisaruga toodetud rämpspropagandat","Aeglast kohalejõudmist"],"c":2,"d":20,"s":0,"y":[],"f":"Slop ehk tehisaru rämps pluss propaganda. Sõna kasutus hüppas aastaga umbes 1300 protsenti."},
+{"q":"Kolm karupoega veetsid õhtu Järvamaa pere õuel. Mida nad seal tegid?","a":["Kütsid sauna","Murdsid kana ja otsisid õunu","Varastasid jalgratta","Lõhkusid batuudi"],"c":1,"d":20,"s":0,"y":[],"f":"Tüüpiline Eesti suvekülaline: tuleb kutsumata ja sööb kõik ära."},
+{"q":"Uus-Meremaa ringhääling valis aasta veidraimate uudiste sekka jahivarga. Kuhu ta varastatud jahiga sõitis?","a":["Otse politsei katamaraani","Omaniku koduranda","Vaala selga","Pulmapeole"],"c":0,"d":20,"s":0,"y":[],"f":"Otse politseile sisse. Maailma halvim piraat."},
+{"q":"Mis mäng jõudis pärast aastaid ootamist 19. novembril lõpuks poodi ja rikkus paljude tööpäeva?","a":["Half-Life 3","The Sims 5","Kapsapea simulaator","GTA VI"],"c":3,"d":15,"s":5,"y":["rz1B4B2yBZY","QdBZY2fkU-0"],"f":"GTA VI. Eelmine osa ilmus 2013. aastal."},
+{"q":"Mis laul oli Suurbritannias juba kolmandat korda jõulude number üks?","a":["Last Christmas","Baby Shark","All I Want for Christmas Is You","Põdral maja"],"c":0,"d":15,"s":30,"y":["E8gmARGvPlI","KhqNTjbQ71A"],"f":"Wham! aastast 1984. Kui sa seda täna veel kuulnud ei ole, siis nüüd kuuled."},
+{"q":"Viimane ja kõige raskem küsimus: mis aasta tuleb pärast 2026. aastat?","a":["2026, osa 2","2025 uuesti","2027","Küsi homme"],"c":2,"d":15,"s":0,"y":[],"f":"Head uut aastat! Olgu 2027 parem kui jahivarga orienteerumisoskus."}
+];
+</script>
+<script>
+{
+const $=s=>document.querySelector(s), app=$('#app');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const L='ABCD', NS='aasta2026-ivo/';
+const store={get(k){try{return JSON.parse(localStorage.getItem('a26_'+k))}catch{return null}},set(k,v){try{localStorage.setItem('a26_'+k,JSON.stringify(v))}catch{}}};
+const local=location.hostname==='localhost';
+const BROKERS=(local&&store.get('brokers'))||['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt'];
+
+// Two public relays at once: if one is down or slow, the other carries the game.
+let clients=[],heard=0;
+function connect(topics,onMsg){
+  clients.forEach(c=>c.end(true));
+  clients=BROKERS.map(u=>{
+    const c=mqtt.connect(u,{clientId:'ah'+Math.random().toString(16).slice(2,12),reconnectPeriod:1500,connectTimeout:8000,keepalive:20});
+    c.on('connect',()=>{c.subscribe(topics);net()});
+    c.on('close',net);c.on('error',()=>{});
+    c.on('message',(t,m)=>{let d;try{d=JSON.parse(m.toString())}catch{return}if(d&&typeof d==='object')onMsg(t,d)});
+    return c;
+  });
+  net();
+}
+function net(){$('#net').hidden=!clients.length||clients.some(c=>c.connected)}
+const pub=(t,d,retain)=>{const m=JSON.stringify(d);clients.forEach(c=>c.connected&&c.publish(t,m,{retain:!!retain,qos:0}))};
+const awake=()=>{try{navigator.wakeLock?.request('screen').catch(()=>{})}catch{}};
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&clients.length)awake()});
+
+// Small sounds on the big screen
+let ac;
+for(const e of['pointerdown','keydown'])addEventListener(e,()=>{try{ac??=new AudioContext();if(ac.state!=='running')ac.resume()}catch{}},true);
+const beep=(f,d=.12,at=0,type='triangle',v=.14)=>{try{ac??=new AudioContext();const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+at;o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d)}catch{}};
+
+const optHTML=(a,i,tag='div',cls='',extra='')=>`<${tag} class="opt o${i} ${cls}" data-i="${i}"><b>${L[i]}</b><span>${esc(a)}</span>${extra}</${tag}>`;
+
+/* ---------- landing ---------- */
+function landing(msg=''){
+  const pin=(location.hash.match(/^#(\d{4})$/)||[])[1]||'';
+  app.innerHTML=`<form class="card" id="join"><h1>Aasta 2026</h1>
+  <input id="pin" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="Mängu PIN" aria-label="Mängu PIN" value="${pin}">
+  <input id="nick" maxlength="16" autocomplete="off" placeholder="Sinu nimi" aria-label="Sinu nimi" value="${esc(store.get('nick')||'')}">
+  <button class="btn">Liitu mänguga</button><p class="err" role="alert">${esc(msg)}</p>
+  <button type="button" class="btn alt" id="mk">Ava suur ekraan (mängujuht)</button></form>`;
+  $('#join').onsubmit=e=>{e.preventDefault();const p=$('#pin').value.trim(),n=$('#nick').value.trim();
+    if(!/^\d{4}$/.test(p))return $('.err').textContent='PIN on neljakohaline number.';
+    if(!n)return $('.err').textContent='Kirjuta oma nimi.';
+    store.set('nick',n);player(p,n)};
+  $('#mk').onclick=()=>{location.hash='host'};
+  (pin?$('#nick'):$('#pin')).focus();
+}
+
+/* ---------- player ---------- */
+function player(pin,nick){
+  let id=store.get('id');if(!id){id=Math.random().toString(36).slice(2,10);store.set('id',id)}
+  const T=NS+pin+'/';let st=null,end=0,mine=null,key='',quit=false,hello=true;const born=Date.now();store.set('in',{pin,at:born});heard=born;
+  history.replaceState(null,'','#'+pin);awake();
+  app.innerHTML=`<div class="phone"><div class="mid"><p class="big">Liitun…</p><p id="hint"></p><button class="link" id="back">Tagasi</button></div></div>`;
+  const leave=(msg)=>{quit=true;clearInterval(tick);store.set('in',null);clients.forEach(c=>c.end(true));clients=[];net();document.body.style.background='';landing(msg)};
+  $('#back').onclick=()=>leave();
+  connect([T+'state'],(t,d)=>{
+    heard=Date.now();
+    if(quit||typeof d.pl!=='object'||typeof d.s!=='number'||!d.s||(st&&d.s<=st.s)||!d.pl)return;
+    if(Array.isArray(d.kick)&&d.kick.includes(id))return leave('Mängujuht eemaldas su mängust.');
+    if(d.ph==='closed'){st=d;if(Date.now()-born>1500||mine)return leave('See mäng on läbi. Küsi uus PIN.');return}
+    d.i=+d.i;d.ok=+d.ok;d.left=+d.left||0;d.dur=+d.dur||1;d.an=Array.isArray(d.an)?d.an:[];d.a=Array.isArray(d.a)?d.a.slice(0,4):[];
+    for(const k in d.pl){const v=d.pl[k];if(!Array.isArray(v))return;for(let n=1;n<5;n++)v[n]=+v[n]}
+    const fresh=!st||st.i!==d.i||st.ph!==d.ph||st.g!==d.g;st=d;
+    if(d.ph==='q'&&fresh){end=Date.now()+d.left;if(mine&&(mine.i!==d.i||mine.g!==d.g))mine=null}
+    draw();
+  });
+  let beat=0;const send=()=>{if(quit)return;
+    if(Date.now()-heard>11000){heard=Date.now();clients.forEach(c=>c.reconnect())}
+    const on=clients.some(c=>c.connected);if(on&&(hello||!st||!st.pl[id])){pub(T+'in',{k:'join',id,n:nick});hello=false}else if(on&&++beat%4===0)pub(T+'in',{k:'hi',id});
+    if(mine&&st&&st.ph==='q'&&st.i===mine.i&&!st.an.includes(id))pub(T+'in',{k:'ans',id,...mine});
+    if((!st||!st.pl[id])&&Date.now()-born>7000&&$('#hint'))$('#hint').textContent='Mängu PIN-iga '+pin+' ei leia. Kas suur ekraan on avatud ja PIN õige?';
+  };
+  const tick=setInterval(send,1200);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!quit&&Date.now()-heard>5000){heard=Date.now();clients.forEach(c=>c.reconnect())}});
+  const bar=()=>{const b=$('#pb');if(b&&st){const p=Math.max(0,(end-Date.now())/st.dur);b.style.transform=`scaleX(${p})`;if(p<=0&&!mine)document.querySelectorAll('.phone .opt').forEach(x=>x.disabled=true)}if(!quit)requestAnimationFrame(bar)};bar();
+  setTimeout(send,400);
+  function draw(){
+    const me=st.pl[id],k=[st.g,st.ph,st.i,!!me,mine?.c,me?.[1],me?.[3]].join();if(k===key)return;key=k;
+    document.body.style.background='';
+    if(!me)return;
+    const [n,score,gain,rank,last]=me,total=Object.keys(st.pl).length;
+    const head=`<header><span>${esc(n)}</span><span>${score} p</span></header>`;
+    const mid=(big,sub='',cls='')=>app.innerHTML=`<div class="phone ${cls}">${head}<div class="mid"><p class="big" style="margin:0">${big}</p><div>${sub}</div></div></div>`;
+    if(st.ph==='lobby'){mid('Oled sees!','Vaata, kas su nimi on suurel ekraanil. Kohe alustame.<br><button class="link" id="ren">Muuda nime</button>');$('#ren').onclick=()=>leave()}
+    else if(st.ph==='ready')mid(`Küsimus ${st.i+1}`,`<h2>${esc(st.q)}</h2>`);
+    else if(st.ph==='q'){
+      if(mine)mid(L[mine.c],'Vastus on kirjas. Ootame teisi.');
+      else{
+        app.innerHTML=`<div class="phone">${head}<div class="bar"><i id="pb"></i></div><h2>${esc(st.q)}</h2><div class="ans">${st.a.map((a,i)=>optHTML(a,i,'button')).join('')}</div></div>`;
+        document.querySelectorAll('.phone .opt').forEach(b=>b.onclick=()=>{if(mine||Date.now()>end+300)return;mine={i:st.i,g:st.g,c:+b.dataset.i,t:Math.round(st.dur-(end-Date.now()))};navigator.vibrate?.(30);send();draw()});
+      }
+    }
+    else if(st.ph==='reveal'){
+      const ok=last===st.ok,right=`Õige vastus: <strong>${esc(st.a[st.ok])}</strong>`;
+      document.body.style.background=ok?'var(--a3)':'var(--pink)';
+      mid(ok?`Õige! +${gain}`:last<0?'Aeg läbi':'Vale!',ok?`Oled ${rank}. kohal`:right,ok?'good':'bad');
+    }
+    else if(st.ph==='board'){const up=Object.values(st.pl).filter(v=>v[1]>score).sort((a,b)=>a[1]-b[1])[0];mid(`${rank}. koht ${total}-st`,up?`${esc(up[0])} on sinust ${up[1]-score} punkti ees`:'Sina juhid!')}
+    else if(st.ph==='end')mid(rank===1?'Sina võitsid!':`${rank}. koht`,`${score} punkti. Aitäh mängimast!`);
+  }
+}
+
+/* ---------- host ---------- */
+function host(){
+  const saved=store.get('host');
+  let G=saved&&Date.now()-saved.at<6*36e5?saved:{pin:String(1000+Math.floor(Math.random()*9000)),g:Date.now(),ph:'lobby',i:-1,pl:{},ans:{},kick:[],auto:false,end:0,s:0};
+  const T=()=>NS+G.pin+'/';let timer=0,last=0,since=0,pend=0;const seen={};
+  const lock='BroadcastChannel'in window?new BroadcastChannel('aasta2026-host'):null;let dead=false;
+  lock?.postMessage('open');if(lock)lock.onmessage=()=>{dead=true;clearTimeout(timer);stopVideo();clients.forEach(c=>c.end(true));clients=[];net();app.innerHTML='<div class="card"><h1>Mäng on avatud teises aknas</h1><button class="btn" onclick="location.reload()">Jätka siin</button></div>'};
+  for(const p in G.pl)seen[p]=Date.now();
+  const active=()=>Object.keys(G.pl).filter(p=>Date.now()-(seen[p]||0)<16000);
+  const save=()=>{G.at=Date.now();store.set('host',G)};
+  const ranked=()=>Object.entries(G.pl).sort((a,b)=>b[1].score-a[1].score||a[1].n.localeCompare(b[1].n));
+  function push(){
+    pend=0;if(dead)return;last=Date.now();G.s=Math.max(G.s+1,Date.now());
+    const Q=QS[G.i],pl={};let r=0,prev=null;
+    ranked().forEach(([id,p],n)=>{if(p.score!==prev){r=n+1;prev=p.score}pl[id]=[p.n,p.score,p.gain||0,r,G.ans[id]?G.ans[id].c:-1]});
+    const d={s:G.s,g:G.g,ph:G.ph,i:G.i,pl,an:Object.keys(G.ans),kick:G.kick};
+    if(Q){d.q=Q.q;d.dur=Q.d*1000;if(G.ph!=='ready')d.a=Q.a;if(G.ph==='q')d.left=Math.max(0,G.end-Date.now());if(G.ph==='reveal')d.ok=Q.c}
+    if(G.ph==='q')d.pl=Object.fromEntries(Object.entries(pl).map(([k,v])=>[k,[v[0],v[1],0,v[3],-1]]));
+    pub(T()+'state',d,true);save();
+  }
+  const soon=()=>{if(!pend)pend=setTimeout(push,250)};
+  function start(){
+    connect([T()+'in'],(t,d)=>{
+      const id=String(d.id||'').slice(0,12);if(dead||!id||G.kick.includes(id))return;seen[id]=Date.now();
+      if(d.k==='join'){
+        const old=G.pl[id],want=String(d.n||'').trim().slice(0,16)||'Mängija';
+        if(!old||(G.ph==='lobby'&&old.w!==want)){let n=want,b=n,k=2;const used=Object.entries(G.pl).filter(([k])=>k!==id).map(([,p])=>p.n.toLowerCase());while(used.includes(n.toLowerCase()))n=b+' '+k++;
+          G.pl[id]={n,w:want,score:old?.score||0,gain:0};beep(660,.1);if(G.ph==='lobby')names()}
+        soon();
+      }
+      if(d.k==='ans'&&G.ph==='q'&&d.i===G.i&&d.g===G.g&&G.pl[id]&&[0,1,2,3].includes(d.c)){
+        if(!G.ans[id]){const dur=QS[G.i].d*1000,el=dur-(G.end-Date.now());
+          G.ans[id]={c:d.c,t:Math.min(dur,Math.max(+d.t||0,el-3000,0))};beep(880,.06,0,'sine',.08);count();
+          }
+        soon();
+      }
+    });
+    clients.forEach(c=>c.on('connect',push));
+  }
+  setInterval(()=>{if(Date.now()-last>3500)push()},1000);
+  const go=(ph)=>{if(dead)return;clearTimeout(timer);since=Date.now();G.ph=ph;push();view()};
+  function next(){
+    if(G.i+1>=QS.length)return finish();
+    G.i++;G.ans={};Object.values(G.pl).forEach(p=>p.gain=0);go('ready');timer=setTimeout(ask,4000);
+  }
+  function ask(){G.end=Date.now()+QS[G.i].d*1000;go('q');beep(523,.15);beep(784,.25,.12)}
+  function reveal(){
+    const Q=QS[G.i],dur=Q.d*1000;
+    for(const id in G.pl){const a=G.ans[id],p=G.pl[id];p.gain=a&&a.c===Q.c?Math.round(1000*(1-a.t/dur/2)):0;p.score+=p.gain}
+    go('reveal');
+  }
+  function finish(){go('end');[523,659,784,1047].forEach((f,n)=>beep(f,.35,n*.14))}
+  function advance(){if(dead||Date.now()-since<900)return;({lobby:()=>Object.keys(G.pl).length&&next(),ready:()=>{},q:reveal,reveal:()=>G.i+1>=QS.length?finish():go('board'),board:next,end:()=>{}})[G.ph]()}
+  function names(){const e=$('#names');if(!e)return;const p=Object.entries(G.pl);
+    e.innerHTML=p.map(([id,x])=>`<button data-id="${esc(id)}" title="Eemalda mängust">${esc(x.n)}</button>`).join('')||'<span>Ootame mängijaid…</span>';
+    e.querySelectorAll('button').forEach(b=>b.onclick=()=>{G.kick.push(b.dataset.id);delete G.pl[b.dataset.id];push();names()});
+    $('#cnt').textContent=p.length;$('#nx').disabled=!p.length}
+  function count(){const e=$('#ac');if(e)e.textContent=`${Object.keys(G.ans).length} / ${new Set([...active(),...Object.keys(G.ans)]).size} vastanud`}
+  const foot=(label)=>`<footer><div class="tools"><label><input type="checkbox" id="auto" ${G.auto?'checked':''}> Liigu ise edasi</label><button class="btn alt" id="fs">Täisekraan</button>${G.ph==='reveal'?'<button class="btn alt" id="alt">Teine video</button>':''}</div><span>PIN <strong>${G.pin}</strong></span><button class="btn" id="nx">${label}</button></footer>`;
+  const bind=()=>{$('#fs').onclick=()=>{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.().catch(()=>{})};$('#nx').onclick=e=>{e.currentTarget.blur();advance()};$('#auto').onchange=e=>{G.auto=e.target.checked;save();arm()}};
+  function arm(){if(G.ph==='reveal'||G.ph==='board'){clearTimeout(timer);if(G.auto)timer=setTimeout(advance,G.ph==='reveal'?(QS[G.i].y.length?22000:11000):6000)}}
+  function view(){
+    stopVideo();const Q=QS[G.i],top=Q?`<header><span>Küsimus ${G.i+1} / ${QS.length}</span><span id="ac"></span></header>`:'';
+    if(G.ph==='lobby'){
+      const base=location.href.split('#')[0],u=base+'#'+G.pin,q=qrcode(0,'M');q.addData(u);q.make();
+      app.innerHTML=`<div class="host"><div class="lobby"><div id="qr">${q.createSvgTag({scalable:true,margin:0})}</div><div><h1>Aasta 2026</h1><p class="url">Skaneeri kood või ava ${esc(base.replace(/^https?:\/\//,''))}</p><div class="pin">${G.pin}</div></div></div>
+      ${location.protocol==='file:'?'<p class="err">See fail on avatud arvutist. Telefonid pääsevad ligi alles siis, kui leht on veebis.</p>':''}
+      <div><p style="margin:0 0 8px">Mängijaid: <strong id="cnt">0</strong></p><div class="names" id="names"></div></div>${foot('Alusta mängu')}</div>`;bind();names();
+    }else if(G.ph==='ready'){
+      app.innerHTML=`<div class="host">${top}<h2 class="q">${esc(Q.q)}</h2><div class="bar"><i id="hb" style="animation:none"></i></div></div>`;
+      $('#hb').animate?.([{transform:'scaleX(0)'},{transform:'scaleX(1)'}],{duration:4000,fill:'forwards'});
+    }else if(G.ph==='q'){
+      app.innerHTML=`<div class="host">${top}<h2 class="q">${esc(Q.q)}</h2><div style="text-align:center"><span class="clock" id="ck"></span></div><div class="ans">${Q.a.map((a,i)=>optHTML(a,i)).join('')}</div>${foot('Näita vastust')}</div>`;bind();count();
+    }else if(G.ph==='reveal'){
+      const n=[0,0,0,0];Object.values(G.ans).forEach(a=>n[a.c]++);
+      app.innerHTML=`<div class="host">${top}<h2 class="q" style="margin:0;font-size:clamp(20px,2.4vw,44px)">${esc(Q.q)}</h2><div class="show">${Q.y.length?'<div class="vid"><div id="yt"></div></div>':`<div class="vid txt"><p class="fact">${esc(Q.f)}</p></div>`}<div class="ans">${Q.y.length?`<p class="fact">${esc(Q.f)}</p>`:''}${Q.a.map((a,i)=>optHTML(a,i,'div',i===Q.c?'':'dim',`<em>${i===Q.c?'✓ ':''}${n[i]}</em>`)).join('')}</div></div>${foot('Edetabel')}</div>`;bind();arm();video(Q);
+      if(G.i+1>=QS.length)$('#nx').textContent='Näita võitjaid';
+    }else if(G.ph==='board'){
+      app.innerHTML=`<div class="host">${top}<h2 style="text-align:center;font-size:clamp(28px,4vw,70px)">Edetabel</h2><ol class="rows">${ranked().slice(0,6).map(([,p],n)=>`<li><span>${n+1}.</span><span>${esc(p.n)}</span><small>${p.gain?'+'+p.gain:''}</small><span>${p.score}</span></li>`).join('')}</ol>${foot('Järgmine küsimus')}</div>`;bind();arm();
+    }else{
+      const r=ranked(),col=['var(--lemon)','var(--a1)','var(--a0)'],h=[44,32,22];
+      app.innerHTML=`<div class="host"><h1 style="text-align:center;font-size:clamp(30px,4.6vw,84px)">${r[0]?esc(r[0][1].n)+' võitis!':'Mäng läbi'}</h1><div class="pod">${[1,0,2].filter(n=>r[n]).map(n=>`<div><p>${esc(r[n][1].n)}<br>${r[n][1].score} p</p><i style="height:${h[n]}vh;background:${col[n]};animation-delay:${[1.4,.7,0][n]}s">${n+1}</i></div>`).join('')}</div>
+      <p style="text-align:center;margin:0">${r.slice(3).map(([,p],n)=>`${n+4}. ${esc(p.n)} ${p.score}`).join(' &nbsp; ')}</p>
+      <footer><button class="btn alt" id="fresh">Uus mäng, uus PIN</button><button class="btn" id="again">Uuesti samade mängijatega</button></footer></div>`;
+      $('#again').onclick=()=>{Object.values(G.pl).forEach(p=>{p.score=p.gain=0});G.i=-1;G.g=Date.now();G.ans={};go('lobby')};
+      $('#fresh').onclick=()=>{G.ph='closed';push();setTimeout(()=>{store.set('host',null);location.reload()},400)};
+    }
+  }
+  let sec=-1;
+  let full=0;
+  setInterval(()=>{if(G.ph!=='q'||dead)return;const act=active();if(Date.now()-since>1500&&act.length&&act.every(p=>G.ans[p])){if(!full)full=Date.now();else if(Date.now()-full>600){full=0;return reveal()}}else full=0;
+    const l=G.end-Date.now(),n=Math.max(0,Math.ceil(l/1000)),c=$('#ck');if(c)c.textContent=n;if(n!==sec){sec=n;count();if(n<=5&&n>0)beep(440,.08)}if(l<-1300)reveal()},100);
+  addEventListener('keydown',e=>{if((e.key===' '||e.key==='ArrowRight')&&!/INPUT|BUTTON/.test(document.activeElement.tagName)){e.preventDefault();advance()}});
+
+  /* YouTube after the answer: tries each id until one plays */
+  let yt=null,api;
+  const loadApi=()=>api??=new Promise(r=>{if(window.YT?.Player)return r();window.onYouTubeIframeAPIReady=r;const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';document.head.append(s)});
+  function stopVideo(){try{yt?.destroy()}catch{}yt=null}
+  async function video(Q){
+    const at=G.g+'/'+G.i;if(!Q.y?.length){$('#alt').hidden=true;return}
+    await loadApi();if(at!==G.g+'/'+G.i||G.ph!=='reveal'||!$('#yt'))return;
+    let k=0;const box=$('.vid');
+    const say=t=>{let p=box.querySelector('p');if(!p){p=document.createElement('p');box.append(p)}p.textContent=t};
+    const swap=()=>{if(++k<Q.y.length){box.querySelector('p')?.remove();yt?.loadVideoById({videoId:Q.y[k],startSeconds:Q.s||0})}else say('Seda videot ei saa siin mängida. Mäng läheb edasi.')};
+    if(Q.y.length>1)$('#alt').onclick=()=>{k=k%Q.y.length;if(k+1>=Q.y.length)k=-1;swap()};else $('#alt').hidden=true;
+    yt=new YT.Player('yt',{videoId:Q.y[0],playerVars:{autoplay:1,start:Q.s||0,rel:0,playsinline:1,origin:location.origin},
+      events:{onReady:e=>{e.target.unMute();e.target.setVolume(100);e.target.playVideo()},onError:swap}});
+  }
+  if(location.protocol!=='file:')loadApi();
+  awake();start();view();if(G.ph==='ready')timer=setTimeout(ask,3000);
+}
+
+let mode='';
+function route(){const h=location.hash==='#host';if(h){if(mode!=='host'){mode='host';host()}}else if(mode==='host')location.reload();else if(!mode){mode='land';const p=(location.hash.match(/^#(\d{4})$/)||[])[1],w=store.get('in');if(p&&w&&w.pin===p&&Date.now()-w.at<4*36e5&&store.get('nick'))player(p,store.get('nick'));else landing()}}
+const load=(name,...urls)=>new Promise((ok,no)=>{const go=()=>{if(window[name])return ok();const u=urls.shift();if(!u)return no();const e=document.createElement('script');e.src=u;e.onload=go;e.onerror=()=>{e.remove();go()};document.head.append(e)};go()});
+const V='mqtt@5.18.1/dist/mqtt.min.js',W='qrcode-generator@2.0.4/dist/qrcode.js',J='https://cdn.jsdelivr.net/npm/',U='https://unpkg.com/';
+Promise.all([load('mqtt',J+V,U+V),load('qrcode',J+W,U+W)]).then(()=>{addEventListener('hashchange',route);route()},()=>{app.innerHTML='<div class="card"><h1>Leht ei laadinud</h1><p>Kontrolli internetti ja laadi leht uuesti.</p></div>'});
+}
+</script>
+</body>
+</html>
